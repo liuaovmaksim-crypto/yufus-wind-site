@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#020202;
+  color:white;
+  overflow-x:hidden;
+  font-family:'Orbitron', sans-serif;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-track{
+  background:black;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#67e8f9;
+  border-radius:20px;
+}
+
+/* WIND */
+
+@keyframes windMove{
+  0%{
+    transform:translateX(-120%);
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateX(250%);
+    opacity:0;
+  }
+}
+
+.wind-line{
+  position:absolute;
+  height:2px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(103,232,249,0.9),
+    transparent
+  );
+
+  filter:blur(1px);
+  animation:windMove linear infinite;
+}
+
+/* GLOW */
+
+.glow{
+  box-shadow:
+  0 0 10px rgba(103,232,249,0.5),
+  0 0 30px rgba(103,232,249,0.3),
+  0 0 60px rgba(103,232,249,0.2);
+}
